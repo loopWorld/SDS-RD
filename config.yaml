@@ -1,0 +1,177 @@
+# SDS Platform Configuration
+# 所有配置集中管理，支持环境变量覆盖
+
+# 应用配置
+app:
+  name: "SDS Platform Backend"
+  version: "1.0.0"
+  debug: true
+  host: "0.0.0.0"
+  port: 8000
+  
+# MongoDB配置
+mongodb:
+  host: "localhost"
+  port: 27017
+  username: "xiaoheizi"
+  password: "AAaaa123666"
+  database: "sds_platform"
+  auth_source: "admin"
+  # 连接池配置
+  min_pool_size: 5
+  max_pool_size: 100
+  max_idle_time_ms: 60000
+  connect_timeout_ms: 5000
+  server_selection_timeout_ms: 5000
+
+# JWT认证配置
+jwt:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 1440  # 24小时 = 1440分钟
+  refresh_token_expire_days: 7
+  # 各端口独立Token配置
+  port_token_expiry:
+    user: 24      # 用户端 24小时
+    factory: 24   # 工厂端 24小时
+    admin: 12     # 管理端 12小时
+    dev: 8        # 开发端 8小时
+
+# 端口配置
+ports:
+  user:
+    name: "用户端"
+    code: "user"
+    description: "用户日常管理、订单提交、店铺绑定"
+    required_permission: "portal:user"
+    features:
+      - "店铺管理"
+      - "订单提交"
+      - "记账功能"
+      - "模板设计"
+    subaccount_allowed: true
+    max_subaccounts: 10
+  
+  factory:
+    name: "工厂端"
+    code: "factory"
+    description: "接收订单、生产管理、多工厂关联"
+    required_permission: "portal:factory"
+    features:
+      - "订单接收"
+      - "生产管理"
+      - "多工厂关联"
+    subaccount_allowed: true
+    max_subaccounts: 20
+  
+  admin:
+    name: "管理端"
+    code: "admin"
+    description: "模板管理、产品管理、系统监控"
+    required_permission: "portal:admin"
+    features:
+      - "模板管理"
+      - "产品管理"
+      - "订单监控"
+      - "工厂监控"
+    subaccount_allowed: true
+    max_subaccounts: 5
+  
+  dev:
+    name: "开发端"
+    code: "dev"
+    description: "账号分析、异常处理、系统调试"
+    required_permission: "portal:dev"
+    features:
+      - "账号分析"
+      - "异常处理"
+      - "系统调试"
+      - "权限管理"
+    subaccount_allowed: true
+    max_subaccounts: 3
+
+# 微信登录配置
+wechat:
+  app_id: "your-wechat-app-id"
+  app_secret: "your-wechat-app-secret"
+  redirect_uri: "http://localhost:3000/auth/callback"
+  # 各端口独立回调地址
+  callback_urls:
+    user: "http://localhost:3000/user/auth/callback"
+    factory: "http://localhost:3000/factory/auth/callback"
+    admin: "http://localhost:3000/admin/auth/callback"
+    dev: "http://localhost:3000/dev/auth/callback"
+
+# 密码策略配置
+password:
+  min_length: 8
+  require_uppercase: true
+  require_lowercase: true
+  require_digit: true
+  require_special_char: false
+  max_age_days: 90
+  prevent_reuse: 5  # 防止使用最近5个密码
+
+# 子账号配置
+subaccount:
+  # 各端口子账号数量限制（主账号级别）
+  limits:
+    user: 10
+    factory: 20
+    admin: 5
+    dev: 3
+  # 默认权限
+  default_permissions: []
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{message}</cyan>"
+  rotation: "10 MB"
+  retention: "1 week"
+  compression: "gz"
+  # 日志文件路径
+  path: "logs/sds_platform.log"
+
+# CORS配置
+cors:
+  allow_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+  allow_methods:
+    - "*"
+  allow_headers:
+    - "*"
+  allow_credentials: true
+  max_age: 86400
+
+# 速率限制配置
+rate_limit:
+  enabled: true
+  default_requests_per_minute: 60
+  default_requests_per_hour: 1000
+  # 各端口独立限制
+  port_limits:
+    user:
+      per_minute: 120
+      per_hour: 2000
+    factory:
+      per_minute: 60
+      per_hour: 1000
+    admin:
+      per_minute: 30
+      per_hour: 500
+    dev:
+      per_minute: 100
+      per_hour: 1500
+
+# 审计日志配置
+audit_log:
+  enabled: true
+  collections:
+    - "users"
+    - "orders"
+    - "factories"
+    - "subaccounts"
+  retention_days: 90
+

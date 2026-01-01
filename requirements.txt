@@ -1,0 +1,41 @@
+# SDS Platform Backend Dependencies
+# 使用conda或pip安装
+
+# Web Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# Database
+motor>=3.3.0
+pymongo>=4.5.0
+
+# Data Validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+email-validator>=2.0.0
+
+# Authentication
+pyjwt>=2.8.0
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+
+# WeChat Integration
+wechatpy>=1.8.0
+
+# Configuration
+pyyaml>=6.0.0
+
+# Logging
+loguru>=0.7.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.0.0
+httpx>=0.24.0
+
+# Code Quality
+ruff>=0.1.0
+mypy>=1.0.0
+black>=23.0.0
+
