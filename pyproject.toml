@@ -68,7 +68,7 @@ build-backend = "hatchling.build"
 [tool.black]
 line-length = 100
 target-version = ["py311"]
-include = "\.pyi?$"
+include = "\\.pyi?$"
 
 [tool.ruff]
 line-length = 100
