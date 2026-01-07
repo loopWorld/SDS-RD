@@ -119,7 +119,7 @@ class RegisterUseCase:
             DuplicateError: 用户已存在
         """
         # 1. 验证密码强度
-        is_valid, error_msg = PasswordHandler.validate_password(password)
+        is_valid, error_msg = PasswordHandler.validate_password_strength(password)
         if not is_valid:
             raise ValidationError(error_msg)
 

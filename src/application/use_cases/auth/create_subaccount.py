@@ -68,7 +68,7 @@ class CreateSubaccountUseCase:
             raise SubaccountCreationError(f"{port_type}端口不允许创建子账号")
 
         # 2. 验证密码强度
-        is_valid, error_msg = PasswordHandler.validate_password(password)
+        is_valid, error_msg = PasswordHandler.validate_password_strength(password)
         if not is_valid:
             raise SubaccountCreationError(error_msg)
 
